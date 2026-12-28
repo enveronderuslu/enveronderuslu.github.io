@@ -1,0 +1,34 @@
+<!-- Termine: Monatskalender -->
+<section class="calendar">
+  <h2>Termine</h2>
+
+  <!-- Kopfzeile: Pfeile, Auswahl für Monat und Jahr -->
+  <div class="calendar-header">
+    <button type="button" class="calendar-prev" aria-label="Vorheriger Monat">‹</button>
+    <div class="calendar-selects">
+      <select class="calendar-month" aria-label="Monat"></select>
+      <select class="calendar-year" aria-label="Jahr"></select>
+    </div>
+    <button type="button" class="calendar-next" aria-label="Nächster Monat">›</button>
+  </div>
+
+  <!-- Monatstabelle: Woche beginnt am Montag -->
+  <table class="calendar-table">
+    <thead>
+      <tr>
+        <th scope="col" abbr="Montag">Mo</th>
+        <th scope="col" abbr="Dienstag">Di</th>
+        <th scope="col" abbr="Mittwoch">Mi</th>
+        <th scope="col" abbr="Donnerstag">Do</th>
+        <th scope="col" abbr="Freitag">Fr</th>
+        <th scope="col" abbr="Samstag">Sa</th>
+        <th scope="col" abbr="Sonntag">So</th>
+      </tr>
+    </thead>
+    <!-- Tage werden von calendar.js eingefügt -->
+    <tbody class="calendar-days"></tbody>
+  </table>
+
+  <!-- Terminliste: wird von calendar.js gefüllt -->
+  <ul class="calendar-events"></ul>
+</section>

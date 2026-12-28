@@ -1,0 +1,442 @@
+/* FARBEN: zentral änderbar */
+:root {
+    --header-bg: #0d0f3a;
+    --body-bg: var(--header-bg);
+    --footer-bg: #0d0f3a;
+    --card-bg: var(--header-bg);
+    --text: #ffffff;
+    --accent: #ff8c00;
+}
+
+/* GRUNDEINSTELLUNGEN */
+
+/* padding und border zählen zur Elementbreite */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Gesamte Seite: Hintergrund des Inhaltsbereichs, weiße Schrift */
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    background: var(--body-bg);
+    color: var(--text);
+}
+
+/* KOPFBEREICH */
+
+/* Header: eigener Farbton, grüne Linie und weicher Schatten */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: var(--header-bg);
+  color: #ffffff;
+  color: #ffffff;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Logo und Vereinsname: nebeneinander, große skalierbare Schrift */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    color: inherit;
+    font-size: clamp(1.25rem, 3.5vw, 2.25rem);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Logogröße: skaliert zwischen 64px und 112px */
+.brand img {
+    flex-shrink: 0;
+    width: clamp(64px, 12vw, 112px);
+    height: auto;
+}
+
+/* NAVIGATION */
+
+/* Menübereich: volle Breite (neue Zeile), rechtsbündig */
+.main-nav {
+    width: 100%;
+    text-align: right;
+}
+
+/* Menülisten: ohne Aufzählungszeichen und Abstände */
+.main-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Hauptmenüpunkte: nebeneinander, rechtsbündig */
+.main-nav > ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/* Bezugspunkt für die Position des Untermenüs */
+.main-nav > ul > li {
+    position: relative;
+}
+
+/* Menüschaltflächen: ohne Rahmen, transparent, weiße Schrift */
+.main-nav button,
+.nav-toggle {
+    padding: 0.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Untermenü: verborgen, Breite richtet sich nach dem längsten eigenen Eintrag */
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 100;
+    width: max-content;
+    background: var(--header-bg);
+  color: #ffffff;
+  color: #ffffff;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Geöffnetes Untermenü sichtbar (Klasse wird von menu.js gesetzt) */
+.main-nav li.open > .submenu {
+    display: block;
+}
+
+/* Links im Untermenü: jeweils in eigener Zeile, geringer Innenabstand */
+.submenu a {
+    display: block;
+    padding: 0.35rem 0.75rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Menüpunkte beim Überfahren: grüne Schrift */
+.main-nav button:hover,
+.submenu a:hover {
+    color: var(--accent);
+}
+
+/* Menüsymbol (☰): auf großen Bildschirmen verborgen */
+.nav-toggle {
+    display: none;
+}
+
+/* FOTOSLIDER */
+
+/* Slider: volle Breite, grüne Pfeile und Punkte */
+.hero-swiper {
+    width: 100%;
+    --swiper-theme-color: #ff8c00;
+    --swiper-navigation-color: #ff8c00;
+    --swiper-pagination-color: #ff8c00;
+}
+
+/* Fotos: volle Breite, festes Seitenverhältnis, Zuschnitt ohne Verzerrung */
+.hero-swiper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 6;
+    object-fit: cover;
+}
+
+/* SEITENLAYOUT */
+
+/* Inhaltsbereich: linke Spalte 2/3, rechte Spalte 1/3 */
+.content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    padding: 2rem 1rem;
+}
+
+/* INHALTSKARTEN */
+
+/* Willkommen, Termine, Aktuelles: abgerundete Karten mit Schatten */
+.welcome,
+.calendar,
+.news {
+    padding: 1.25rem;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Überschriften der Karten: grüne Linie darunter */
+.welcome h1,
+.calendar h2,
+.news h2 {
+    margin: 0 0 1rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 3px solid var(--accent);
+}
+
+/* AKTUELLES */
+
+/* Abstand zwischen Kalender und Aktuelles */
+.news {
+    margin-top: 2rem;
+}
+
+/* Einzelne Meldung: grüne Trennlinie unten */
+.news article {
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--accent);
+}
+
+/* Datum: klein */
+.news time {
+    font-size: 0.8rem;
+}
+
+/* Titel und Text der Meldung: geringe Abstände */
+.news h3 {
+    margin: 0.15rem 0;
+    font-size: 1rem;
+}
+
+.news p {
+    margin: 0;
+}
+
+/* KALENDER */
+
+/* Kopfzeile: Pfeile außen, Auswahllisten in der Mitte */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Pfeilschaltflächen: transparent, weiß */
+.calendar-header button {
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Monats- und Jahresauswahl nebeneinander */
+.calendar-selects {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Auswahllisten: Kartenfarbe, weiße Schrift */
+.calendar-selects select {
+    padding: 0.25rem;
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Tabelle: volle Breite, sieben gleich breite Spalten */
+.calendar-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+/* Tagesfelder */
+.calendar-table th,
+.calendar-table td {
+    padding: 0.35rem 0;
+}
+
+/* Termintage: grüner Hintergrund */
+.calendar-table td.event {
+    background: var(--accent);
+    font-weight: bold;
+}
+
+/* Heutiger Tag: weißer Rahmen */
+.calendar-table td[aria-current="date"] {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+}
+
+/* Terminliste unter dem Kalender */
+.calendar-events {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+/* FUSSBEREICH */
+
+/* Footer: dunkelster Farbton, kompakt, grüne Linie oben */
+.site-footer {
+    padding: 0.35rem 1rem;
+    background: var(--footer-bg);
+  color: #ffffff;
+  color: #ffffff;
+    border-top: 3px solid var(--accent);
+    font-size: 0.7rem;
+    line-height: 1.25;
+}
+
+/* Links im Footer: weiße Schrift */
+.site-footer a {
+    color: inherit;
+}
+
+/* Drei gleich breite Spalten mit grüner Trennlinie darunter */
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--accent);
+}
+
+/* Spaltenüberschriften: klein, geringer Abstand */
+.footer-columns h2 {
+    margin: 0 0 0.15rem;
+    font-size: 0.8rem;
+}
+
+/* Adressen und Absätze: nicht kursiv, ohne Außenabstand */
+.footer-columns address,
+.footer-columns p {
+    margin: 0;
+    font-style: normal;
+}
+
+/* Linkliste "Rechtliches": ohne Aufzählungszeichen */
+.footer-columns ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Social-Media-Symbole: eigene Zeile über die volle Breite, zentriert */
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    margin: 0.35rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Symbole: klein, weiß dargestellt */
+.footer-social img {
+    display: block;
+    width: 16px;
+    height: 16px;
+    filter: invert(1);
+}
+
+/* Urheberhinweis: volle Breite, zentriert */
+.footer-copyright {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+}
+
+/* MOBILE ANSICHT (bis 768px) */
+
+@media (max-width: 768px) {
+    /* Menüsymbol sichtbar */
+    .nav-toggle {
+        display: block;
+        font-size: 1.5rem;
+    }
+
+    /* Menü verborgen */
+    .main-nav {
+        display: none;
+    }
+
+    /* Menü nach Klick auf ☰ sichtbar */
+    .main-nav.open {
+        display: block;
+    }
+
+    /* Hauptmenüpunkte untereinander */
+    .main-nav > ul {
+        flex-direction: column;
+    }
+
+    /* Untermenü: volle Breite, schiebt den Inhalt nach unten, rechts eingerückt */
+    .submenu {
+        position: static;
+        width: auto;
+        border: 0;
+        box-shadow: none;
+        padding-right: 1rem;
+    }
+
+    /* Inhaltsspalten untereinander */
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer-Spalten untereinander */
+    .footer-columns {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+}
+
+/* Kopf- und Fußbereich: weiße Schrift auf dunklem Hintergrund */
+.site-header,
+.site-footer {
+  color: #ffffff;
+}
+
+/* Termine: orange Akzentfarbe für Linie und Termintage */
+.calendar {
+  --accent: #ff8c00;
+}
+
+/* Untermenü beim Überfahren öffnen (nur Maus, breite Ansicht) */
+@media (hover: hover) and (min-width: 769px) {
+  .main-nav > ul > li:hover > .submenu {
+    display: block;
+  }
+
+  /* Per Klick geöffnetes Menü ausblenden, sobald ein anderes überfahren wird */
+  .main-nav > ul:hover > li.open:not(:hover) > .submenu {
+    display: none;
+  }
+}
+
+/* Slider: halbe Breite und Höhe, zentriert */
+.hero-swiper {
+  width: 40%;
+  margin: 1.5rem auto;
+}
+
+/* Mobile Ansicht: Slider in voller Breite */
+@media (max-width: 768px) {
+  .hero-swiper {
+    width: 100%;
+  }
+}

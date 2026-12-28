@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heimat- und Verschönerungsverein Dotzheim e.V.</title>
+
+  <!-- Stile: zuerst Swiper, danach eigene Regeln -->
+  <link rel="stylesheet" href="css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Skripte: include.js steht zuletzt, damit alle Listener bereits registriert sind -->
+  <script src="js/swiper-bundle.min.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/slider.js" defer></script>
+  <script src="js/calendar.js" defer></script>
+  <script src="js/include.js" defer></script>
+</head>
+<body>
+  <!-- Kopfbereich -->
+  <div data-include="partials/header.html"></div>
+
+  <main>
+    <!-- Fotoslider -->
+    <div data-include="startseite/slider.html"></div>
+
+    <div class="content">
+      <!-- Linke Spalte: Willkommen -->
+      <div class="content-main" data-include="startseite/willkommen.html"></div>
+
+      <!-- Rechte Spalte: Termine und Aktuelles -->
+      <aside class="content-side">
+        <div data-include="startseite/termine.html"></div>
+        <div data-include="startseite/aktuelles.html"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Fußbereich -->
+  <div data-include="partials/footer.html"></div>
+</body>
+</html>
